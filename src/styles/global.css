@@ -2,6 +2,11 @@
   The CSS in this style tag is based off of Bear Blog's default CSS.
   https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+
+  Typography scale follows the eth-lab.com editorial style Allen pointed
+  to (2026-12-18): body 16px, article prose 17px / 1.9, h2 27px, h3 21px,
+  tables 13px, code blocks 13px. The old 20px body with 3em headings
+  read like a large-print page, so everything is scaled down.
  */
 
 :root {
@@ -17,7 +22,7 @@
 		0 16px 32px rgba(var(--gray), 33%);
 }
 body {
-	font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
@@ -26,11 +31,12 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	font-size: 16px;
 	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
 }
 main {
-	width: 720px;
+	width: 800px;
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
@@ -43,22 +49,23 @@ h5,
 h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
-	line-height: 1.2;
+	line-height: 1.4;
+	letter-spacing: -0.02em;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: 1.9rem;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 1.7rem;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.3rem;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.1rem;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1rem;
 }
 strong,
 b {
@@ -73,8 +80,38 @@ a:hover {
 p {
 	margin-bottom: 1em;
 }
+.prose {
+	font-size: 17px;
+	line-height: 1.9;
+}
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.5em;
+}
+.prose h2 {
+	margin: 2.2em 0 0.8em;
+	line-height: 1.55;
+}
+.prose h3 {
+	margin: 1.8em 0 0.7em;
+	line-height: 1.55;
+}
+.prose h4 {
+	margin-top: 1.5em;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.5em;
+}
+.prose li {
+	margin-bottom: 0.5em;
+}
+.prose a {
+	text-decoration: underline;
+	text-decoration-color: rgba(35, 55, 255, 0.35);
+	text-underline-offset: 4px;
+}
+.prose a:hover {
+	text-decoration-color: var(--accent);
 }
 textarea {
 	width: 100%;
@@ -85,40 +122,106 @@ input {
 }
 table {
 	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	line-height: 1.8;
+}
+.prose table {
+	display: block;
+	overflow-x: auto;
+	margin: 27px 0;
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 5px;
+	background: #fff;
+}
+.prose th,
+.prose td {
+	border: 0;
+	border-bottom: 1px solid rgb(var(--gray-light));
+	padding: 13px 16px;
+	text-align: left;
+	vertical-align: top;
+}
+.prose th {
+	background: rgb(var(--gray-light));
+	font-size: 12px;
+	font-weight: 650;
+	color: rgb(var(--black));
+	white-space: nowrap;
+}
+.prose tr:last-child td {
+	border-bottom: 0;
+}
+.prose tbody tr:nth-child(even) td {
+	background: #f8f6f1;
 }
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: 4px;
+}
+.prose img {
+	margin: 25px auto;
 }
 code {
 	padding: 2px 5px;
 	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	border-radius: 3px;
+	font-size: 0.85em;
 }
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	padding: 20px;
+	border-radius: 5px;
+	background: #292622;
+	color: #f5f1e8;
+	font-size: 13px;
+	line-height: 1.8;
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+	margin: 28px 0;
+	padding: 18px 25px;
+	border-left: 3px solid var(--accent);
+	background: #f8f6f1;
+	color: rgb(var(--gray-dark));
+	font-size: 1.05rem;
+	line-height: 1.9;
 }
 hr {
 	border: none;
 	border-top: 1px solid rgb(var(--gray-light));
+	margin: 42px 0;
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 16px;
 	}
 	main {
 		padding: 1em;
+	}
+	.prose {
+		font-size: 16px;
+		line-height: 1.9;
+	}
+	.prose h2 {
+		font-size: 1.5rem;
+	}
+	.prose h3 {
+		font-size: 1.25rem;
+	}
+	.prose th,
+	.prose td {
+		padding: 11px 13px;
+	}
+	.prose table {
+		font-size: 12px;
+	}
+	pre {
+		font-size: 12px;
+		padding: 17px;
 	}
 }
 

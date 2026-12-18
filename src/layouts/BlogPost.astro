@@ -11,7 +11,7 @@ type Props = CollectionEntry<'blog'>['data'];
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="zh-Hant">
 	<head>
 		<BaseHead title={title} description={description} />
 		<style>
@@ -30,7 +30,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: 800px;
 				max-width: calc(100% - 2em);
 				margin: auto;
 				padding: 1em;
@@ -39,14 +39,25 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			.title {
 				margin-bottom: 1em;
 				padding: 1em 0;
-				text-align: center;
+				text-align: left;
 				line-height: 1;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
+				font-size: clamp(1.875rem, 3.3vw, 2.875rem);
+				line-height: 1.4;
+				letter-spacing: -0.035em;
+			}
+			.title .description {
+				font-size: 17px;
+				line-height: 1.9;
+				color: rgb(var(--gray));
+				margin: 0 0 1em 0;
+				max-width: 780px;
 			}
 			.date {
 				margin-bottom: 0.5em;
+				font-size: 12px;
 				color: rgb(var(--gray));
 			}
 			.last-updated-on {
@@ -73,6 +84,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 							)}
 						</div>
 						<h1>{title}</h1>
+						{description && <p class="description">{description}</p>}
 						<hr />
 					</div>
 					<slot />
