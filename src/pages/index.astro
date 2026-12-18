@@ -1,0 +1,26 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>AI Playground</h1>
+			<p>
+				這裡寫 AI 新聞、工具、自動化跟實作。看到好用的東西就動手試，試完把做法寫下來。
+			</p>
+			<p>
+				文章都在 <a href="./blog/">部落格</a>，也可以訂閱 <a href="./rss.xml">RSS</a>。
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
